@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An Alpine Symphony · Vail · Jul 10–13, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFEDE2;
+    --paper-2:#E7E3D5;
+    --card:#F6F4EC;
+    --ink:#1F302A;
+    --ink-soft:#4C5B51;
+    --spruce:#2E4A3A;
+    --indigo:#2B3457;
+    --brass:#A8752A;
+    --columbine:#5E63A0;
+    --line:rgba(31,48,42,.15);
+    --line-2:rgba(31,48,42,.28);
+    --shadow:0 1px 0 rgba(31,48,42,.06), 0 18px 40px -28px rgba(31,48,42,.45);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Hanken Grotesk",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px;}
+
+  /* ---------- shared type ---------- */
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin:0;
+  }
+  .mono{font-family:"IBM Plex Mono",monospace;}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.05;margin:0;}
+  a{color:var(--columbine);text-decoration:none;border-bottom:1px solid rgba(94,99,160,.35);}
+  a:hover{border-bottom-color:var(--columbine);}
+
+  /* ---------- sticky movement nav ---------- */
+  .topnav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(239,237,226,.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topnav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;}
+  .topnav .brandmark{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
+  .topnav nav{display:flex;gap:4px;}
+  .topnav nav a{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;
+    color:var(--ink-soft);border:0;padding:6px 9px;border-radius:6px;letter-spacing:.04em;
+  }
+  .topnav nav a:hover{background:var(--paper-2);color:var(--ink);}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .hero .contour{position:absolute;inset:0;opacity:1;pointer-events:none;}
+  .hero .wrap{position:relative;padding:78px 22px 64px;}
+  .hero .kicker{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:26px;}
+  .hero .kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--brass);}
+  .hero h1{
+    font-size:clamp(46px,9vw,82px);
+    letter-spacing:-.015em;
+    margin:0 0 8px;
+  }
+  .hero h1 em{font-style:italic;color:var(--spruce);}
+  .hero .sub{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:400;
+    font-size:clamp(20px,3.4vw,27px);color:var(--ink-soft);margin:0 0 30px;
+  }
+  .hero .meta{display:flex;gap:26px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink-soft);letter-spacing:.02em;}
+  .hero .meta b{color:var(--ink);font-weight:500;}
+
+  .marquee{display:grid;gap:10px;margin-top:36px;}
+  @media(min-width:620px){.marquee{grid-template-columns:repeat(3,1fr);}}
+  .mq{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;
+    box-shadow:var(--shadow);
+  }
+  .mq .n{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--indigo);}
+  .mq h3{font-size:20px;margin:7px 0 3px;font-weight:600;}
+  .mq p{margin:0;font-size:13.5px;color:var(--ink-soft);}
+
+  /* ---------- glance strip ---------- */
+  .glance{background:var(--paper-2);border-bottom:1px solid var(--line);}
+  .glance .wrap{padding:34px 22px;display:grid;gap:24px;}
+  @media(min-width:680px){.glance .wrap{grid-template-columns:1.1fr 1fr;}}
+  .glance h2{font-size:15px;font-family:"IBM Plex Mono",monospace;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;}
+  .kv{display:flex;flex-direction:column;gap:9px;}
+  .kv div{display:flex;gap:12px;font-size:14.5px;align-items:baseline;}
+  .kv span.k{flex:0 0 88px;color:var(--brass);font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px;}
+  .kv span.v{color:var(--ink);}
+  .benefits{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;}
+  .chip{font-size:12.5px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:5px 11px;color:var(--ink-soft);}
+  .chip b{color:var(--spruce);font-weight:600;}
+  .note-inline{font-size:13px;color:var(--ink-soft);font-style:italic;margin-top:12px;line-height:1.5;}
+
+  /* ---------- day ---------- */
+  .day{padding:62px 0 14px;border-bottom:1px solid var(--line);}
+  .day-head{display:flex;gap:18px;align-items:baseline;margin-bottom:8px;}
+  .day-head .num{font-family:"Fraunces",serif;font-size:clamp(40px,7vw,60px);font-weight:500;color:var(--brass);line-height:.8;}
+  .day-head .when h2{font-size:clamp(28px,5vw,40px);font-weight:600;letter-spacing:-.01em;}
+  .day-head .when .date{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:5px;}
+  .tempo{font-family:"Fraunces",serif;font-style:italic;color:var(--ink-soft);font-size:18px;margin:0 0 30px;}
+
+  /* timeline */
+  .tl{position:relative;margin-left:6px;}
+  .row{position:relative;padding:0 0 22px 30px;border-left:1px solid var(--line-2);}
+  .row:last-child{border-left-color:transparent;}
+  .row::before{
+    content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--brass);
+  }
+  .row.is-nature::before{border-color:var(--columbine);}
+  .row.is-concert::before{border-color:var(--indigo);}
+  .row.is-travel::before{border-color:var(--spruce);}
+  .row .time{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.04em;color:var(--brass);margin-bottom:5px;}
+  .row .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:1px;}
+  .row h3{font-size:20px;font-weight:600;letter-spacing:-.005em;margin-bottom:3px;}
+  .row p{margin:4px 0 0;font-size:14.5px;color:var(--ink-soft);}
+  .row .flag{font-size:13px;color:var(--spruce);font-style:italic;margin-top:6px;}
+  .row .placeholder h3{color:var(--ink-soft);font-style:italic;font-weight:500;}
+
+  /* boarding pass */
+  .pass{
+    margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    box-shadow:var(--shadow);display:flex;overflow:hidden;max-width:430px;
+  }
+  .pass .route{flex:1;padding:13px 16px;}
+  .pass .route .ap{display:flex;align-items:center;gap:12px;}
+  .pass .route .ap .code{font-family:"Fraunces",serif;font-size:26px;font-weight:600;color:var(--ink);}
+  .pass .route .ap .arrow{flex:1;height:1px;background:var(--line-2);position:relative;}
+  .pass .route .ap .arrow::after{content:"✈";position:absolute;right:-2px;top:-9px;font-size:12px;color:var(--brass);}
+  .pass .route .times{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink-soft);margin-top:5px;}
+  .pass .stub{
+    border-left:1px dashed var(--line-2);padding:13px 14px;min-width:96px;
+    display:flex;flex-direction:column;justify-content:center;gap:3px;background:var(--paper-2);
+  }
+  .pass .stub div{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-soft);}
+  .pass .stub b{color:var(--ink);font-weight:500;}
+
+  /* people note */
+  .with{display:inline-block;background:rgba(94,99,160,.12);color:var(--columbine);font-size:12.5px;border-radius:20px;padding:2px 10px;margin-top:6px;font-weight:600;}
+
+  /* ---------- logistics footer ---------- */
+  .logi{padding:54px 0 70px;}
+  .logi h2{font-size:clamp(26px,4.5vw,34px);font-weight:600;margin-bottom:6px;}
+  .logi .lead{color:var(--ink-soft);font-size:15px;margin:0 0 28px;}
+  .grid{display:grid;gap:14px;}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr;}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px;box-shadow:var(--shadow);}
+  .panel h3{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:500;margin-bottom:12px;}
+  .panel .line{display:flex;justify-content:space-between;gap:14px;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--line);}
+  .panel .line:last-child{border-bottom:0;}
+  .panel .line span:first-child{color:var(--ink-soft);}
+  .panel .line span:last-child{font-family:"IBM Plex Mono",monospace;color:var(--ink);text-align:right;}
+  .seatgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13px;}
+  .seatgrid .s{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0;}
+  .seatgrid .s b{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--spruce);}
+
+  footer.end{padding:30px 0 60px;text-align:center;color:var(--ink-soft);}
+  footer.end p{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;}
+
+  /* music-note decoration */
+  .tempo::before{content:"\266A";color:var(--brass);font-family:"Hanken Grotesk",sans-serif;font-style:normal;margin-right:10px;opacity:.85;font-size:.92em;vertical-align:1px;}
+  .row.is-concert::after{
+    content:"\266B";position:absolute;top:-2px;right:2px;
+    font-size:23px;line-height:1;color:var(--indigo);opacity:.22;pointer-events:none;
+  }
+  .footer-note{color:var(--brass);opacity:.55;font-size:19px;letter-spacing:.1em;margin-bottom:8px;}
+  @media(max-width:480px){.row.is-concert::after{display:none;}}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div class="wrap">
+    <span class="brandmark">Vail · Jul 2026</span>
+    <nav>
+      <a href="#d1">I</a><a href="#d2">II</a><a href="#d3">III</a><a href="#d4">IV</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <svg class="contour" viewBox="0 0 880 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <g id="note8">
+        <ellipse cx="0" cy="20" rx="6.2" ry="4.6" transform="rotate(-22 0 20)"/>
+        <path d="M4.4 18 L6.0 18 L6.0 -8 L4.4 -8 Z"/>
+        <path d="M6 -8 q 13 3 8.5 19 q 3 -12 -8.5 -15 z"/>
+      </g>
+      <g id="note2">
+        <ellipse cx="0" cy="20" rx="6.2" ry="4.6" transform="rotate(-22 0 20)"/>
+        <ellipse cx="24" cy="13" rx="6.2" ry="4.6" transform="rotate(-22 24 13)"/>
+        <path d="M4.4 18 L6.0 18 L6.0 -8 L4.4 -8 Z"/>
+        <path d="M28.4 11 L30 11 L30 -15 L28.4 -15 Z"/>
+        <path d="M6 -8 L30 -15 L30 -9 L6 -2 Z"/>
+      </g>
+    </defs>
+    <g fill="none" stroke="#2E4A3A" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke-width="1.6" stroke-opacity="0.16"
+        d="M-20 332 L 58 282 L 96 302 L 168 232 L 214 272 L 288 214 L 354 262 L 432 206 L 514 258 L 592 222 L 692 288 L 772 244 L 900 302"/>
+      <path stroke-width="1.9" stroke-opacity="0.30"
+        d="M-20 432 L 56 322 L 92 356 L 150 248 L 178 286 L 212 230 L 250 300 L 302 192 L 334 246 L 374 214 L 432 320 L 472 270 L 526 334 L 574 286 L 638 360 L 702 300 L 762 352 L 822 312 L 900 374"/>
+      <path stroke-width="1.1" stroke-opacity="0.20" d="M302 192 L 288 226 M302 192 L 316 226 M302 206 L 294 224 M302 206 L 310 224"/>
+      <path stroke-width="1.1" stroke-opacity="0.20" d="M212 230 L 202 256 M212 230 L 222 256"/>
+    </g>
+    <g fill="#A8752A" stroke="none">
+      <use href="#note2" transform="translate(648 70) scale(1.05)" opacity="0.26"/>
+      <use href="#note8" transform="translate(744 116) scale(0.95)" opacity="0.22"/>
+      <use href="#note8" transform="translate(566 150) scale(0.8)" opacity="0.18"/>
+      <use href="#note8" transform="translate(822 196) scale(0.85)" opacity="0.16"/>
+      <use href="#note2" transform="translate(150 116) scale(0.78)" opacity="0.14"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="kicker">
+      <p class="eyebrow">Bravo! Vail · The Philadelphia Orchestra</p>
+      <span class="dot"></span>
+      <p class="eyebrow" style="color:var(--ink-soft)">3 nights · 3 concerts</p>
+    </div>
+    <h1>An Alpine <em>Symphony</em></h1>
+    <p class="sub">Three nights in Vail with wildflowers, the Rockies, and the Fabulous Philadelphians.</p>
+    <div class="meta">
+      <span><b>Gregory &amp; Aiko</b></span>
+      <span>Fri Jul 10 — Mon Jul 13, 2026</span>
+      <span>Sonnenalp Hotel, Vail Village</span>
+    </div>
+
+    <div class="marquee">
+      <div class="mq">
+        <div class="n">Fri · Movement I</div>
+        <h3>Brahms &amp; Liszt</h3>
+        <p>Nézet-Séguin conducts; Hamelin at the piano.</p>
+      </div>
+      <div class="mq">
+        <div class="n">Sat · Movement II</div>
+        <h3>Brahms Violin Concerto</h3>
+        <p>Augustin Hadelich, violin.</p>
+      </div>
+      <div class="mq">
+        <div class="n">Sun · Movement III</div>
+        <h3>Beethoven&nbsp;9</h3>
+        <p>The Ninth, as the finale of the weekend.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- AT A GLANCE -->
+<section class="glance">
+  <div class="wrap">
+    <div>
+      <h2>The base</h2>
+      <div class="kv">
+        <div><span class="k">Hotel</span><span class="v">Sonnenalp Hotel · 20 Vail Road, Vail, CO 81657</span></div>
+        <div><span class="k">Nights</span><span class="v">Jul 10 → 13 · 3 nights</span></div>
+        <div><span class="k">Conf #</span><span class="v mono">6773SG206888</span></div>
+        <div><span class="k">Front desk</span><span class="v mono">+1 970-476-5656</span></div>
+        <div><span class="k">Concerts</span><span class="v">Gerald R. Ford Amphitheater — ~10-min walk through Ford Park</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>Amex Fine Hotels + Resorts</h2>
+      <div class="benefits">
+        <span class="chip"><b>Noon check-in</b> requested</span>
+        <span class="chip">Room upgrade on arrival, when available</span>
+        <span class="chip">Daily breakfast for two</span>
+        <span class="chip"><b>$100</b> property credit</span>
+        <span class="chip">Complimentary Wi-Fi</span>
+        <span class="chip">Guaranteed <b>4 PM</b> checkout</span>
+      </div>
+      <p class="note-inline">Village sits at ~8,150 ft. Take it easy and drink more water than feels necessary on day one — the altitude does the rest.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 1 -->
+<section class="day reveal" id="d1">
+  <div class="wrap">
+    <div class="day-head">
+      <div class="num">I</div>
+      <div class="when">
+        <h2>Friday</h2>
+        <div class="date">July 10 · Arrival · Allegro</div>
+      </div>
+    </div>
+    <p class="tempo">Wheels up before dawn; first notes by dusk.</p>
+
+    <div class="tl">
+      <div class="row is-travel">
+        <div class="time">~3:15 AM <span class="tag">Uber</span></div>
+        <h3>Home → Philadelphia Airport</h3>
+        <p>Pre-dawn Uber to PHL — aim to be at the terminal by about 3:30 AM to clear bag drop and security ahead of the 5:00 AM departure.</p>
+      </div>
+
+      <div class="row is-travel">
+        <div class="time">5:00 AM → 7:35 AM <span class="tag">Flight</span></div>
+        <h3>Philadelphia → Dallas/Fort Worth</h3>
+        <div class="pass">
+          <div class="route">
+            <div class="ap"><span class="code">PHL</span><span class="arrow"></span><span class="code">DFW</span></div>
+            <div class="times"><span>5:00 AM</span><span>7:35 AM</span></div>
+          </div>
+          <div class="stub">
+            <div><b>AA 1670</b></div>
+            <div>A321 · 3h 35m</div>
+            <div>Seats 20B · 20C</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row is-travel">
+        <div class="time">7:35 AM → 8:33 AM <span class="tag">Connect</span></div>
+        <h3>Connection at DFW</h3>
+        <p>58 minutes on the ground — tight. Head straight to the next gate before stopping for coffee.</p>
+      </div>
+
+      <div class="row is-travel">
+        <div class="time">8:33 AM → 9:53 AM <span class="tag">Flight</span></div>
+        <h3>Dallas/Fort Worth → Vail / Eagle County</h3>
+        <div class="pass">
+          <div class="route">
+            <div class="ap"><span class="code">DFW</span><span class="arrow"></span><span class="code">EGE</span></div>
+            <div class="times"><span>8:33 AM</span><span>9:53 AM</span></div>
+          </div>
+          <div class="stub">
+            <div><b>AA 2952</b></div>
+            <div>A319 · 2h 20m</div>
+            <div>Seats 19D · 19E</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row is-travel">
+        <div class="time">~10:15 AM <span class="tag">Uber</span></div>
+        <h3>Eagle County Airport → Sonnenalp</h3>
+        <p>About 35–40 minutes east into Vail. Easy run on I-70.</p>
+      </div>
+
+      <div class="row">
+        <div class="time">~12:00 PM <span class="tag">Hotel</span></div>
+        <h3>Early check-in at the Sonnenalp</h3>
+        <p>Noon check-in requested (front desk hopeful); room upgrade possible on arrival. Drop bags, settle in, get your bearings in the village.</p>
+      </div>
+
+      <div class="row">
+        <div class="time">~1:00 PM <span class="tag">Lunch</span></div>
+        <h3>Lunch in the village</h3>
+        <p>Keep it light for the altitude. <strong>Pepi's</strong> sun deck on Gore Creek Drive (~3-min walk) for the classic village patio, or <strong>Bully Ranch</strong> right inside the Sonnenalp if you'd rather not move.</p>
+      </div>
+
+      <div class="row is-concert">
+        <div class="time">5:10 PM talk · 6:00 PM <span class="tag">Concert</span></div>
+        <h3>Nézet-Séguin &amp; Hamelin — Brahms &amp; Liszt</h3>
+        <p>The Philadelphia Orchestra, 125th-anniversary season. Brahms' Symphony No. 3, Liszt's Piano Concerto No. 2 with Marc-André Hamelin, and Márquez's Danzón No. 2. Pre-concert talk at 5:10 in the main lobby.</p>
+        <p class="flag">Gerald R. Ford Amphitheater, 530 S Frontage Rd E.</p>
+      </div>
+
+      <div class="row">
+        <div class="time">9:00 PM <span class="tag">Dinner</span></div>
+        <h3>Mountain Standard</h3>
+        <p>Creekside, wood-fired, relaxed — the two of you. Reservation booked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 2 -->
+<section class="day reveal" id="d2">
+  <div class="wrap">
+    <div class="day-head">
+      <div class="num">II</div>
+      <div class="when">
+        <h2>Saturday</h2>
+        <div class="date">July 11 · Gardens &amp; gondola · Andante</div>
+      </div>
+    </div>
+    <p class="tempo">Slow morning, alpine flowers, the Brahms Violin Concerto.</p>
+
+    <div class="tl">
+      <div class="row">
+        <div class="time">Morning <span class="tag">Hotel</span></div>
+        <h3>Breakfast at the Sonnenalp</h3>
+        <p>Included daily breakfast for two — Ludwig's. An easy, unhurried start.</p>
+      </div>
+
+      <div class="row is-nature">
+        <div class="time">Late morning <span class="tag">Photo</span></div>
+        <h3>Eagle Bahn gondola → Eagle's Nest</h3>
+        <p>Up from Lionshead for the high meadows and views — prime ground for wildflower photography before the day warms up.</p>
+      </div>
+
+      <div class="row placeholder">
+        <div class="time">~1:00 PM <span class="tag">Lunch</span></div>
+        <h3>Lunch — to be decided</h3>
+        <p>Placeholder. Hold this open; we'll slot something in once the morning's shape is clear.</p>
+      </div>
+
+      <div class="row is-nature">
+        <div class="time">Mid-afternoon <span class="tag">Gardens</span></div>
+        <h3>Betty Ford Alpine Gardens</h3>
+        <p>The world's highest botanical garden, in Ford Park right beside the amphitheater — free, and dense with high-altitude blooms for Aiko's camera. A perfect, unhurried stop on the way to the concert.</p>
+      </div>
+
+      <div class="row is-concert">
+        <div class="time">6:00 PM <span class="tag">Concert</span></div>
+        <h3>Hadelich Performs the Brahms Violin Concerto</h3>
+        <p>The Philadelphia Orchestra with violinist Augustin Hadelich. Gerald R. Ford Amphitheater.</p>
+      </div>
+
+      <div class="row">
+        <div class="time">9:00 PM <span class="tag">Dinner</span></div>
+        <h3>Sweet Basil</h3>
+        <p>The village institution — refined but easy, made for a long table. Reservation booked.</p>
+        <span class="with">with Derek &amp; Meichen</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 3 -->
+<section class="day reveal" id="d3">
+  <div class="wrap">
+    <div class="day-head">
+      <div class="num">III</div>
+      <div class="when">
+        <h2>Sunday</h2>
+        <div class="date">July 12 · Trail &amp; the Ninth · Finale</div>
+      </div>
+    </div>
+    <p class="tempo">A waterfall in the morning, Beethoven's Ninth at dusk.</p>
+
+    <div class="tl">
+      <div class="row">
+        <div class="time">Early <span class="tag">Hotel</span></div>
+        <h3>Breakfast at the Sonnenalp</h3>
+        <p>Order a packed lunch from the hotel to carry up in the daypacks.</p>
+      </div>
+
+      <div class="row is-nature">
+        <div class="time">Morning <span class="tag">Trail</span></div>
+        <h3>Booth Falls hike</h3>
+        <p>Meet Meichen, then the three of you — Gregory, Aiko, Meichen — take the short shuttle or Uber to the Booth Falls trailhead in East Vail. ~2 miles up to the falls, climbing through wildflower meadows to the cascade.</p>
+        <p class="flag">Start early: storms tend to build in the afternoon, and the morning light is better for photos. Trailhead parking is tiny — the Town of Vail shuttle or a quick Uber is the move.</p>
+      </div>
+
+      <div class="row is-concert">
+        <div class="time">6:00 PM <span class="tag">Concert</span></div>
+        <h3>Beethoven 9</h3>
+        <p>Nézet-Séguin conducts the Ninth — the high point of the residency and the natural finale to your weekend. (Low inventory; have tickets in hand.)</p>
+        <p class="flag">Gerald R. Ford Amphitheater.</p>
+      </div>
+
+      <div class="row placeholder">
+        <div class="time">Evening <span class="tag">Open</span></div>
+        <h3>Play it by ear</h3>
+        <p>Leave it loose — a late dinner, or drinks and cocktails out with Derek and Meichen depending on how the day lands.</p>
+        <span class="with">maybe Derek &amp; Meichen</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 4 -->
+<section class="day reveal" id="d4">
+  <div class="wrap">
+    <div class="day-head">
+      <div class="num">IV</div>
+      <div class="when">
+        <h2>Monday</h2>
+        <div class="date">July 13 · Homeward · Coda</div>
+      </div>
+    </div>
+    <p class="tempo">One last breakfast, then back down the mountain.</p>
+
+    <div class="tl">
+      <div class="row">
+        <div class="time">Morning <span class="tag">Hotel</span></div>
+        <h3>Breakfast &amp; checkout</h3>
+        <p>With an early-afternoon flight, the final morning is relaxed — breakfast, a last wander through the village, then check out (guaranteed 4 PM checkout is there if you want it).</p>
+      </div>
+
+      <div class="row is-travel">
+        <div class="time">~12:00 PM <span class="tag">Uber</span></div>
+        <h3>Sonnenalp → Eagle County Airport</h3>
+        <p>Leave around noon — ~35–40 minutes back to EGE, with a cushion for bag drop and security before the 2:12 PM flight.</p>
+      </div>
+
+      <div class="row is-travel">
+        <div class="time">2:12 PM → 5:31 PM <span class="tag">Flight</span></div>
+        <h3>Vail / Eagle County → Dallas/Fort Worth</h3>
+        <div class="pass">
+          <div class="route">
+            <div class="ap"><span class="code">EGE</span><span class="arrow"></span><span class="code">DFW</span></div>
+            <div class="times"><span>2:12 PM</span><span>5:31 PM</span></div>
+          </div>
+          <div class="stub">
+            <div><b>AA 1799</b></div>
+            <div>A319 · 2h 19m</div>
+            <div>Seats 20D · 20E</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row is-travel">
+        <div class="time">5:31 PM → 6:35 PM <span class="tag">Connect</span></div>
+        <h3>Connection at DFW</h3>
+        <p>1h 04m on the ground — comfortable. Enough time for a real bite before the last leg.</p>
+      </div>
+
+      <div class="row is-travel">
+        <div class="time">6:35 PM → 10:57 PM <span class="tag">Flight</span></div>
+        <h3>Dallas/Fort Worth → Philadelphia</h3>
+        <div class="pass">
+          <div class="route">
+            <div class="ap"><span class="code">DFW</span><span class="arrow"></span><span class="code">PHL</span></div>
+            <div class="times"><span>6:35 PM</span><span>10:57 PM</span></div>
+          </div>
+          <div class="stub">
+            <div><b>AA 3242</b></div>
+            <div>A321 · 3h 22m</div>
+            <div>Seats 16B · 16C</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row is-travel">
+        <div class="time">~11:15 PM <span class="tag">Rail</span></div>
+        <h3>Philadelphia Airport → home</h3>
+        <p>SEPTA Airport Line back into the city — or an Uber, given the near-midnight landing. Home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGISTICS -->
+<section class="logi">
+  <div class="wrap">
+    <h2>The fine print</h2>
+    <p class="lead">Everything in one place, for the moment someone asks at a gate or a front desk.</p>
+    <div class="grid">
+      <div class="panel">
+        <h3>Confirmations</h3>
+        <div class="line"><span>American Airlines</span><span>KGSQHG</span></div>
+        <div class="line"><span>Sonnenalp Hotel</span><span>6773SG206888</span></div>
+        <div class="line"><span>Amex Travel booking</span><span>ZO-AX1049-24529</span></div>
+        <div class="line"><span>Sonnenalp front desk</span><span>+1 970-476-5656</span></div>
+      </div>
+      <div class="panel">
+        <h3>Seats — Gregory · Aiko</h3>
+        <div class="seatgrid">
+          <div class="s"><span>PHL→DFW · AA1670</span><b>20B · 20C</b></div>
+          <div class="s"><span>DFW→EGE · AA2952</span><b>19D · 19E</b></div>
+          <div class="s"><span>EGE→DFW · AA1799</span><b>20D · 20E</b></div>
+          <div class="s"><span>DFW→PHL · AA3242</span><b>16B · 16C</b></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>The three concerts</h3>
+        <div class="line"><span>Fri · Brahms &amp; Liszt</span><span>6:00 PM</span></div>
+        <div class="line"><span>Sat · Brahms Violin Cto.</span><span>6:00 PM</span></div>
+        <div class="line"><span>Sun · Beethoven 9</span><span>6:00 PM</span></div>
+        <div class="line"><span>Venue</span><span>Ford Amphitheater</span></div>
+      </div>
+      <div class="panel">
+        <h3>Dinner reservations</h3>
+        <div class="line"><span>Fri · Mountain Standard</span><span>9:00 PM</span></div>
+        <div class="line"><span>Sat · Sweet Basil</span><span>9:00 PM</span></div>
+        <div class="line"><span>Sat guests</span><span>Derek &amp; Meichen</span></div>
+        <div class="line"><span>Sun</span><span>Open / play it by ear</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="end">
+  <div class="footer-note">♪&nbsp;&nbsp;♫&nbsp;&nbsp;♩</div>
+  <p>Gregory &amp; Aiko · Vail, Colorado · July 2026</p>
+</footer>
+
+<script>
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = document.querySelectorAll('.reveal');
+    if(reduce || !('IntersectionObserver' in window)){
+      els.forEach(function(e){e.classList.add('in');});
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -10% 0px', threshold:0.08});
+    els.forEach(function(e){io.observe(e);});
+  })();
+</script>
+</body>
+</html>
